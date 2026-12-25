@@ -983,9 +983,7 @@ def main():
                     )
 
                 # Predict the noise residual and compute loss
-                encoder_hidden_states = torch.tensor(
-                    encoder_hidden_states, dtype=weight_dtype
-                )
+                encoder_hidden_states = encoder_hidden_states.to(dtype=weight_dtype)
                 model_pred = unet(
                     noisy_latents, timesteps, encoder_hidden_states
                 ).sample

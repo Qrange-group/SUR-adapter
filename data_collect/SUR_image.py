@@ -17,7 +17,7 @@ with open(f"data/data.json", "r") as f:
 
 file_exist = glob.glob("image/*.png")
 i = 0
-while i <= len(data["items"]):
+while i < len(data["items"]):
     image = data["items"][i]
     try:
         url_list = image["url"].split("/")

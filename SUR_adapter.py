@@ -38,7 +38,7 @@ class Adapter(nn.Module):
         
         # Transformer Encoder
         self.encoder_layer = nn.TransformerEncoderLayer(
-            d_model=sd_text_size, nhead=8, dim_feedforward=2048
+            d_model=sd_text_size, nhead=8, dim_feedforward=2048, batch_first=True
         )
         self.transformer_encoder = nn.TransformerEncoder(
             self.encoder_layer, num_layers=depth
@@ -50,6 +50,7 @@ class Adapter(nn.Module):
         # LLM layer
         self.fc = nn.Linear(sd_text_size, sd_text_size)
         nn.init.zeros_(self.fc.weight)
+        nn.init.zeros_(self.fc.bias)
 
     def forward(self, x):
         out_transformer_encoder = self.transformer_encoder(x)
